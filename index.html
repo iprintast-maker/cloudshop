@@ -1063,12 +1063,12 @@ body.has-task-banner .modal{padding-bottom:calc(var(--task-banner-h,0px) + 10px)
 <div class="sum-controls"><div class="sum-seg" id="sumSeg" role="group" aria-label="Период"><button data-p="day">День</button><button data-p="week">Неделя</button><button data-p="month">Месяц</button><button data-p="quarter">Квартал</button><button data-p="year">Год</button><button data-p="custom">Свой период</button></div><button id="sumPrev" class="secondary" aria-label="Предыдущий период">←</button><input id="sumDate" type="date"><span id="sumCustom" class="sum-custom" hidden><span>с</span><input id="sumFrom" type="date" aria-label="Начало периода"><span>по</span><input id="sumTo" type="date" aria-label="Конец периода"></span><button id="sumNext" class="secondary" aria-label="Следующий период">→</button><select id="sumBranch"><option value="">Все филиалы</option></select><button id="sumCompare" class="secondary" aria-pressed="false">Сравнить филиалы</button><button id="sumReload" class="secondary">Обновить</button></div>
 <div id="sumBody"></div><div class="actions"><button id="closeSummary">Закрыть</button></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
+<script src="config.js?v=20261222-gateway"></script>
 <script src="formula.js"></script>
 <script src="cashier-identity.js?v=1"></script>
 <script>
 const { createClient } = supabase;
-const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {auth:{storageKey:SUPABASE_AUTH_STORAGE_KEY}});
 let products = [], isAdmin = false;
 let priceEdit = {type:null,id:null};
 

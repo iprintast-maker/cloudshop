@@ -6,7 +6,7 @@ const code=html.slice(html.indexOf('let staffAccount=null;'),html.indexOf('windo
 function setup(){
  const nodes=new Map(),classes=new Set();
  const node=id=>{if(!nodes.has(id))nodes.set(id,{style:{},textContent:'',classList:{toggle(){}}});return nodes.get(id)};
- const env={console,isAdmin:false,STAFF_LOGIN_REQUIRED:true,$:node,document:{body:{classList:{add:x=>classes.add(x),toggle:(x,on)=>on?classes.add(x):classes.delete(x)}}},open(){},close(){},render(){},setTimeout:()=>1,clearTimeout(){},userResult:{data:{user:{id:'a'}}},accountResult:{data:{user_id:'a',active:true,role:'admin',name:'Admin'}}};
+ const env={console,window:{dispatchEvent(){}},Event:class Event{},isAdmin:false,STAFF_LOGIN_REQUIRED:true,$:node,document:{body:{classList:{add:x=>classes.add(x),toggle:(x,on)=>on?classes.add(x):classes.delete(x)}}},open(){},close(){},render(){},setTimeout:()=>1,clearTimeout(){},userResult:{data:{user:{id:'a'}}},accountResult:{data:{user_id:'a',active:true,role:'admin',name:'Admin'}}};
  env.db={auth:{getUser:async()=>env.userResult},from:()=>({select:()=>({eq:()=>({maybeSingle:async()=>env.accountResult})})})};
  vm.createContext(env);vm.runInContext(code,env);return {env,classes,nodes,run:()=>env.refreshAuth()};
 }
